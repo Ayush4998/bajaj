@@ -1,0 +1,16 @@
+SELECT
+        p.AMOUNT AS SALARY,
+        e.FIRST_NAME || ' ' || e.LAST_NAME AS NAME,
+        EXTRACT(YEAR FROM age(e.DOB)) AS AGE,
+        d.DEPARTMENT_NAME
+    FROM
+        PAYMENTS AS p
+    JOIN
+        EMPLOYEE AS e ON p.EMP_ID = e.EMP_ID
+    JOIN
+        DEPARTMENT AS d ON e.DEPARTMENT = d.DEPARTMENT_ID
+    WHERE
+        EXTRACT(DAY FROM p.PAYMENT_TIME) != 1
+    ORDER BY
+        p.AMOUNT DESC
+    LIMIT 1;
